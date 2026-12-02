@@ -50,6 +50,7 @@ p{margin:0 0 1em}
 .ph.sm{aspect-ratio:1/1;max-width:220px}
 .ph span{max-width:20em}
 .todo{background:#fbeccb;border-bottom:2px dotted #9a8f78;padding:0 .2em}
+.site-footer .todo,.band .todo,.on-dark .todo{background:#3a3326;color:#fbeccb;border-bottom-color:#c9b98e}
 section.block{padding:44px 0;border-top:1px solid var(--line)}
 section.block>.wrap>h2:first-child{margin-bottom:.6em}
 .grid{display:grid;gap:18px}
