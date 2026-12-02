@@ -1,10 +1,14 @@
 // Writes the preview site (plain HTML, no dependencies): node tools/build.mjs
 // Wording is the approved P1 copy v2 (Canva DAHac0HPoJI), unchanged. [Bracketed text] is wording that still waits on
 // the customer and is shown as a labelled placeholder. No claim is made that a form sends anything.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
+// content hash of a shipped asset, used as ?v= so a changed file is never served stale from cache
+const ver = (rel) => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex').slice(0, 8);
+const CSS_V = ver('assets/css/site.css'), JS_V = ver('assets/js/site.js');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // [bracketed] text -> visible placeholder
 const t = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<span class="todo">[$1]</span>');
@@ -53,7 +57,7 @@ function layout({ slug, title, cta, body, bar, desc }) {
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="data:,">
 <link rel="preload" href="${up}assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}assets/css/site.css">
+<link rel="stylesheet" href="${up}assets/css/site.css?v=${CSS_V}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -75,7 +79,7 @@ ${body(link)}
 <p class="footer-fine">Preview for review. Nothing on this page forms an offer, and nothing you type here is sent.</p>
 </div></footer>
 <div class="bar"><span>${esc(bar)}</span><a class="btn" href="${link('book-a-call')}">Book a call</a></div>
-<script src="${up}assets/js/site.js" defer></script>
+<script src="${up}assets/js/site.js?v=${JS_V}" defer></script>
 </body>
 </html>
 `;
