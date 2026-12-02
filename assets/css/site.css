@@ -110,7 +110,7 @@ form.req textarea{min-height:96px}
   .nav{display:none;order:5;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px 0 14px}
   .nav.open{display:flex}
   .nav .nav-book{display:block}
-  .nav a{border-bottom:1px solid var(--line);min-height:48px}
+  .nav a{display:flex;border-bottom:1px solid var(--line);min-height:48px}
   .menu-btn{display:inline-flex;align-items:center;margin-left:auto}
   .header-cta{display:none}
   .g5{grid-template-columns:repeat(2,1fr)}
