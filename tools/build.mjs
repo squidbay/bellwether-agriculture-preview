@@ -70,7 +70,7 @@ ${body(link)}
 <div class="footer-grid">
 <div><img class="flogo" src="${up}assets/img/bellwether-logo-cream.png" width="170" height="103" alt="Bellwether Agriculture"><p style="margin-top:14px">Bellwether Agriculture · Independent Ag Spectrum / Maximum Farming System dealer · Lebanon, Indiana</p><p>${t('[phone]')} · ${t('[email]')}</p></div>
 <div><ul>${footLinks}</ul></div>
-<div><div class="mf-panel"><img src="${up}assets/img/maximum-farming-logo.png" width="210" height="36" alt="Maximum Farming"></div></div>
+<div><div class="mf-logo"><img src="${up}assets/img/maximum-farming-logo-cream.png" width="210" height="36" alt="Maximum Farming"></div></div>
 </div>
 <p class="footer-fine">Preview for review. Nothing on this page forms an offer, and nothing you type here is sent.</p>
 </div></footer>

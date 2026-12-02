@@ -11,3 +11,4 @@ Rules kept: no logo sits on a white box (the Maximum Farming mark sits on a whit
 Body text is Arial, the web font the dealer names.
 
 | `assets/img/og/<page>.png` | Link-preview (Open Graph / Twitter) cards, 1200x630 PNG, one per page (`home.png` for the home page and 404) | Made from the Bellwether logo and Barlow above: cream background, red accent rule, page title, Spruce band with the dealer line. Tagged in every page's head by `tools/build.mjs` |
+| assets/img/maximum-farming-logo-cream.png | Derived from maximum-farming-logo.png by tools/mf-cream-variant.py (text cream, red mark kept); footer only. |
