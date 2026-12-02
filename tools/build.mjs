@@ -16,11 +16,18 @@ const NAV = [
   ['results', 'Results'], ['landowners', 'Landowners'], ['cost-share-help', 'Cost-Share Help'],
 ];
 const SITE = 'Bellwether Agriculture';
+// Link-preview card (Open Graph / Twitter): absolute URLs, one 1200x630 image per page in assets/img/og/.
+const ORIGIN = 'https://squidbay.github.io/bellwether-agriculture-preview/';
+const DEFAULT_DESC = 'Bellwether Agriculture: an independent Ag Spectrum / Maximum Farming System dealer in Lebanon, Indiana. Preview for review.';
 
-function layout({ slug, title, cta, body, bar }) {
+function layout({ slug, title, cta, body, bar, desc }) {
   const up = slug === '' ? '' : '../';
   const link = (s) => (s === '' ? up || './' : `${up}${s}/`);
   const nav = NAV.map(([s, label]) => `<li><a href="${link(s)}"${s === slug ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
+  const fullTitle = title ? `${title} · ${SITE}` : `${SITE} · Lebanon, Indiana`;
+  const ogDesc = desc || DEFAULT_DESC;
+  const ogImage = `${ORIGIN}assets/img/og/${slug || 'home'}.png`;
+  const ogAlt = `Bellwether Agriculture logo beside the words "${slug ? title : 'What really drives your yield?'}", over a green band reading Independent Ag Spectrum / Maximum Farming System dealer, Lebanon, Indiana`;
   const footLinks = [...NAV, ['book-a-call', 'Book a Call'], ['privacy', 'Privacy policy']].map(([s, label]) => `<li><a href="${link(s)}">${label}</a></li>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -28,8 +35,22 @@ function layout({ slug, title, cta, body, bar }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${esc(title ? `${title} · ${SITE}` : `${SITE} · Lebanon, Indiana`)}</title>
-<meta name="description" content="Bellwether Agriculture: an independent Ag Spectrum / Maximum Farming System dealer in Lebanon, Indiana. Preview for review.">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(DEFAULT_DESC)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${SITE}">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(ogDesc)}">
+<meta property="og:url" content="${ORIGIN}${slug ? `${slug}/` : ''}">
+<meta property="og:image" content="${ogImage}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(ogDesc)}">
+<meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="data:,">
 <link rel="preload" href="${up}assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/css/site.css">
@@ -66,7 +87,7 @@ const cards = (items, cls) => `<div class="grid ${cls}">${items.map(([h, p]) => 
 
 const pages = [];
 
-pages.push({ slug: '', title: '', cta: 'Book a 20-minute call', bar: 'Bring your last soil test', body: (link) => `
+pages.push({ slug: '', desc: 'Build a crop-production approach around your soil, your fields and how you farm - not one product at a time.', title: '', cta: 'Book a 20-minute call', bar: 'Bring your last soil test', body: (link) => `
 ${hero('What really drives your yield?', ['Build a crop-production approach around your soil, your fields and how you farm - not one product at a time.'], 'Book a 20-minute call', link, ph('Dave working with a farmer / soil probe'), 'Bring your last soil test. Twenty minutes.')}
 <section class="band"><div class="wrap"><h2>From your soil test to your farm plan</h2><div class="grid g5">${[
   ['Step 01', 'Find', 'You see Bellwether through search, social media or a referral.'],
@@ -80,7 +101,7 @@ ${hero('What really drives your yield?', ['Build a crop-production approach arou
 <section class="block"><div class="wrap two"><div>${phMap('Indiana, Lebanon, Boone County marker')}</div><div><h2>Based in Lebanon. Serving farms throughout Indiana.</h2><p>Bellwether Agriculture works with farmers across the state, from Boone County out.</p><p>Follow along on Facebook and Instagram</p></div></div></section>
 ${cta(link, 'Is your fertility program built for your soil types and how you farm?', "Bring your last soil test. Let's talk for 20 minutes.", 'Book a 20-minute call')}` });
 
-pages.push({ slug: 'meet-dave', title: 'Meet Dave', cta: 'Talk with Dave', bar: 'Start with what you see', body: (link) => `
+pages.push({ slug: 'meet-dave', desc: 'Dave Myers is an independent Ag Spectrum / Maximum Farming System dealer based in Lebanon, Indiana. He works alongside the farmers who operate the ground.', title: 'Meet Dave', cta: 'Talk with Dave', bar: 'Start with what you see', body: (link) => `
 ${hero('A conversation with someone who knows Indiana fields.', ['I start by listening to what you see on your own farm, then use soil testing and a systems approach to help us ask better questions.', 'Dave Myers is an independent Ag Spectrum / Maximum Farming System dealer based in Lebanon, Indiana. He works alongside the farmers who operate the ground.'], 'Talk with Dave', link, ph('Dave portrait'))}
 <section class="block"><div class="wrap two"><div><h2>Why Bellwether?</h2><p>A bellwether leads the flock. For the Myers family, who raise and show sheep, it is a reminder to be steady, keep learning and help farmers think about where their operation is headed.</p></div>${ph('family sheep (optional)')}</div></section>
 <section class="block"><div class="wrap"><h2>Quick facts</h2><dl class="facts">${[
@@ -97,7 +118,7 @@ ${hero('A conversation with someone who knows Indiana fields.', ['I start by lis
 <section class="block"><div class="wrap grid g3">${ph('Dave in a field')}${ph('Dave and Hannah')}${ph("crops from Dave's files")}</div></section>
 ${cta(link, 'Start with what you see on your farm.', '', 'Talk with Dave')}` });
 
-pages.push({ slug: 'the-program', title: 'The Program', cta: 'See if it fits your farm', bar: 'See if it fits your farm', body: (link) => `
+pages.push({ slug: 'the-program', desc: 'The Maximum Farming System brings soil testing, nutrient decisions, timing and field practices together as a single approach to crop production.', title: 'The Program', cta: 'See if it fits your farm', bar: 'See if it fits your farm', body: (link) => `
 ${hero('Your crop program should fit your ground.', ['The Maximum Farming System brings soil testing, nutrient decisions, timing and field practices together as a single approach to crop production.'], 'See if it fits your farm', link, ph('soil profile / crop-vs-crop-edge comparison'))}
 <section class="block"><div class="wrap"><h2>The parts of one system</h2>${cards([
   ['Soil', 'What the soil test says about the ground you have.'], ['Drainage', 'Water and soil conditions come before nutrient decisions.'],
@@ -108,7 +129,7 @@ ${hero('Your crop program should fit your ground.', ['The Maximum Farming System
 <section class="block"><div class="wrap"><div class="card"><h3>What happens if it fits</h3><p>You request a 20-minute call. Dave asks about acres, crops, county and your current program, then you talk through your soil test. If a farm review makes sense, you set a time for Dave to visit the fields.</p></div></div></section>
 ${cta(link, 'Does the system fit your farm?', '', 'See if it fits your farm')}` });
 
-pages.push({ slug: 'soil-testing', title: 'Soil Testing', cta: 'Discuss your soil test', bar: 'Discuss your soil test', body: (link) => `
+pages.push({ slug: 'soil-testing', desc: 'Have a soil report from Dave, a co-op or another source? A conversation about the numbers can reveal which questions to ask next.', title: 'Soil Testing', cta: 'Discuss your soil test', bar: 'Discuss your soil test', body: (link) => `
 ${hero('Your last soil test is a place to start.', ['Have a soil report from Dave, a co-op or another source? A conversation about the numbers can reveal which questions to ask next.'], 'Discuss your soil test', link, ph('Dave sampling / labeled soil core'))}
 <section class="block"><div class="wrap">${cards([
   ['What a report measures', 'pH, organic matter, phosphorus, potassium, cation balance and more, for the area each sample represents.'],
@@ -122,7 +143,7 @@ ${hero('Your last soil test is a place to start.', ['Have a soil report from Dav
 <section class="block"><div class="wrap"><div class="card"><h3>Bring any soil test to the call.</h3><p>Whether it came from a co-op, the state program or Dave, it's a good place to begin. Have it handy for the 20-minute conversation. ${t('[When secure document exchange is in place, this section will also offer a way to send it ahead.]')}</p></div></div></section>
 ${cta(link, "Let's read your numbers together.", '', 'Discuss your soil test')}` });
 
-pages.push({ slug: 'results', title: 'Results', cta: 'Talk about your farm', bar: 'Talk about your farm', body: (link) => `
+pages.push({ slug: 'results', desc: 'Hear from farmers who worked with Dave and why the approach mattered on their ground.', title: 'Results', cta: 'Talk about your farm', bar: 'Talk about your farm', body: (link) => `
 ${hero('Real farmers. Real decisions. A system behind the work.', ['Hear from farmers who worked with Dave and why the approach mattered on their ground.'], 'Talk about your farm', link, ph('farmers and fields, from Dave\'s files'))}
 <section class="block"><div class="wrap"><h2>Testimonials</h2><div class="grid g2">
 <blockquote class="quote"><p>${t('"[Sunny\'s approved words]"')}</p><footer>${t('Sunny · [County], Indiana · [Disclosure of any material connection]')}</footer></blockquote>
@@ -136,7 +157,7 @@ ${hero('Real farmers. Real decisions. A system behind the work.', ['Hear from fa
 <section class="band"><div class="wrap"><h2>Measured, with limits</h2><p>Where numbers appear, they come with the field, the period, the baseline and what was observed. Every farm is different and results depend on soils, weather and management. No yield promises.</p></div></section>
 ${cta(link, 'Have a similar conversation about your farm.', '', 'Talk about your farm')}` });
 
-pages.push({ slug: 'landowners', title: 'Landowners', cta: 'Discuss your ground', bar: 'Discuss your ground', body: (link) => `
+pages.push({ slug: 'landowners', desc: 'If you own farmland in Indiana, Bellwether can help start a practical conversation about how the soil is being cared for.', title: 'Landowners', cta: 'Discuss your ground', bar: 'Discuss your ground', body: (link) => `
 ${hero('Good stewardship starts with understanding the ground.', ['If you own farmland in Indiana, Bellwether can help start a practical conversation about how the soil is being cared for.'], 'Discuss your ground', link, ph('farmland, from Dave\'s files'))}
 <section class="block"><div class="wrap"><div class="card"><h3>On the same side as your operator</h3><p>Dave works alongside the farmer who operates the ground. The aim is one conversation all three of you can have, not a second opinion that undercuts anyone.</p></div></div></section>
 <section class="block"><div class="wrap"><h2>Soil trends</h2>${cards([
@@ -150,7 +171,7 @@ ${hero('Good stewardship starts with understanding the ground.', ['If you own fa
 <section class="block"><div class="wrap"><h2>Questions to ask together with the tenant</h2><ol class="steps"><li>What is the soil test telling us about this ground?</li><li>Where is drainage limiting what the field can do?</li><li>What would we want the next test to show?</li><li>What does a longer-term plan look like for both of us?</li></ol></div></section>
 ${cta(link, "Let's talk about the long run.", '', 'Discuss your ground')}` });
 
-pages.push({ slug: 'cost-share-help', title: 'Cost-Share Help', cta: 'Talk before you apply', bar: 'Talk before you apply', body: (link) => `
+pages.push({ slug: 'cost-share-help', desc: 'Indiana NRCS programs may help eligible producers implement conservation practices. Dave can help you understand which soil questions are worth taking to NRCS.', title: 'Cost-Share Help', cta: 'Talk before you apply', bar: 'Talk before you apply', body: (link) => `
 ${hero('Could a conservation program support your next step?', ['Indiana NRCS programs may help eligible producers implement conservation practices. Dave can help you understand which soil questions are worth taking to NRCS.'], 'Talk before you apply', link, ph('conservation practice on working land'))}
 <section class="block"><div class="wrap"><div class="card"><h3>Who decides</h3><p>Eligibility, project scope and contract amounts are determined by you and NRCS. Bellwether Agriculture does not file applications, award funds or decide eligibility. Your county NRCS office is the authority.</p></div></div></section>
 <section class="block"><div class="wrap"><h2>Two programs</h2>${cards([
@@ -165,7 +186,7 @@ ${hero('Could a conservation program support your next step?', ['Indiana NRCS pr
 <section class="block"><div class="wrap two top"><div><h2>Before you go to the county office</h2><ul class="links"><li>Farm number (FSA)</li><li>AD-1026 · highly erodible land / wetland</li><li>${t('[Remaining items of this list to be confirmed]')}</li><li>Your soil tests</li><li>Field maps and current practices</li><li>Appointment with your county office to set a time</li></ul></div><div><h2>Official links</h2><ul class="links"><li><a href="https://www.nrcs.usda.gov/application-cutoff-dates">NRCS application cutoff dates — nrcs.usda.gov/application-cutoff-dates</a></li><li><a href="https://www.farmers.gov">Find your county USDA service center — farmers.gov</a></li><li><a href="https://www.nrcs.usda.gov">FY2026 Indiana EQIP Practice User Guide — nrcs.usda.gov</a></li><li><a href="https://www.nrcs.usda.gov">Indiana Conservation Stewardship Program · Indiana — nrcs.usda.gov</a></li></ul></div></div></section>
 ${cta(link, 'Talk through your soil tests before you apply.', '', 'Talk before you apply')}` });
 
-pages.push({ slug: 'book-a-call', title: 'Book a Call', cta: 'Book a Call', bar: 'Bring your last soil test', body: () => `
+pages.push({ slug: 'book-a-call', desc: "Tell Dave what you grow, where your fields are and what you would like to understand. He'll get back to you to set a time.", title: 'Book a Call', cta: 'Book a Call', bar: 'Bring your last soil test', body: () => `
 <section class="hero"><div class="wrap" style="grid-template-columns:1fr"><div><h1>Twenty minutes to start with your farm.</h1><p class="lede">Tell Dave what you grow, where your fields are and what you would like to understand. He'll get back to you to set a time.</p><p>Prefer to call or text? ${t('[Phone, once confirmed]')} ${t('[Email, once confirmed]')}</p></div></div></section>
 <section class="block"><div class="wrap two top"><div><h2>Request a 20-minute call</h2>
 <form class="req" id="request-form" action="#" method="get" novalidate>

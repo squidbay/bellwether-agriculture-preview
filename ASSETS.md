@@ -9,3 +9,5 @@
 
 Rules kept: no logo sits on a white box (the Maximum Farming mark sits on a white or cream panel, as its guidance requires); the footer uses the cream Bellwether logo; the gold lives only inside the logo; the Maximum Farming mark is never recoloured.
 Body text is Arial, the web font the dealer names.
+
+| `assets/img/og/<page>.png` | Link-preview (Open Graph / Twitter) cards, 1200x630 PNG, one per page (`home.png` for the home page and 404) | Made from the Bellwether logo and Barlow above: cream background, red accent rule, page title, Spruce band with the dealer line. Tagged in every page's head by `tools/build.mjs` |
