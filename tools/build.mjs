@@ -64,6 +64,9 @@ function layout({ slug, title, cta, body, bar, desc }) {
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="data:,">
 <link rel="preload" href="${up}assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="${up}assets/img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="${up}assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="${up}assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="${up}assets/css/site.css?v=${CSS_V}">
 </head>
 <body>
