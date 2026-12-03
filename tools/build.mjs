@@ -9,6 +9,13 @@ const ROOT = new URL('..', import.meta.url).pathname;
 // content hash of a shipped asset, used as ?v= so a changed file is never served stale from cache
 const ver = (rel) => createHash('sha256').update(readFileSync(join(ROOT, rel))).digest('hex').slice(0, 8);
 const CSS_V = ver('assets/css/site.css'), JS_V = ver('assets/js/site.js');
+// Social pages. Leave a URL empty until Bellwether confirms the real page; the icon then shows as a preview placeholder.
+const SOCIAL = { facebook: '', instagram: '' };
+const icon = {
+  facebook: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.6c0-.8.3-1.4 1.5-1.4h1.4V4.7c-.3 0-1.1-.1-2-.1-2.1 0-3.5 1.3-3.5 3.6v2H8.5V13h2.4v7" stroke-linejoin="round"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>'
+};
+const social = () => `<div class="social"><span class="social-label">Follow along</span>${['facebook', 'instagram'].map((k) => `<a class="social-link" href="${SOCIAL[k] || '#'}"${SOCIAL[k] ? ' rel="noopener" target="_blank"' : ' data-pending="1"'} aria-label="Bellwether Agriculture on ${k[0].toUpperCase() + k.slice(1)}">${icon[k]}</a>`).join('')}${SOCIAL.facebook && SOCIAL.instagram ? '' : '<span class="social-note">' + t('[page links to come]') + '</span>'}</div>`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // [bracketed] text -> visible placeholder
 const t = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<span class="todo">[$1]</span>');
@@ -72,7 +79,7 @@ ${body(link)}
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="footer-grid">
-<div><img class="flogo" src="${up}assets/img/bellwether-logo-cream.png" width="170" height="103" alt="Bellwether Agriculture"><p style="margin-top:14px">Bellwether Agriculture · Independent Ag Spectrum / Maximum Farming System dealer · Lebanon, Indiana</p><p>${t('[phone]')} · ${t('[email]')}</p></div>
+<div><img class="flogo" src="${up}assets/img/bellwether-logo-cream.png" width="170" height="103" alt="Bellwether Agriculture"><p style="margin-top:14px">Bellwether Agriculture · Independent Ag Spectrum / Maximum Farming System dealer · Lebanon, Indiana</p><p>${t('[phone]')} · ${t('[email]')}</p>${social()}</div>
 <div><ul>${footLinks}</ul></div>
 <div><div class="mf-logo"><img src="${up}assets/img/maximum-farming-logo-cream.png" width="210" height="36" alt="Maximum Farming"></div></div>
 </div>
@@ -102,7 +109,7 @@ ${hero('What really drives your yield?', ['Build a crop-production approach arou
 ].map(([k, h, p]) => `<div class="card"><span class="kicker">${k}</span><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
 <section class="block"><div class="wrap two"><div><h2>One system, not a shelf of products.</h2><p>The Maximum Farming System brings soil testing, nutrient decisions, timing and field practices together as a single approach to crop production. Bellwether Agriculture is an independent Ag Spectrum / Maximum Farming System dealer serving farmers across Indiana.</p></div><div class="logo-panel"><img src="assets/img/maximum-farming-logo.png" width="340" height="58" alt="Maximum Farming"></div></div></section>
 <section class="block"><div class="wrap two"><blockquote class="quote"><p>${t("\"[Sunny's approved words about working with Dave and the system]\"")}</p><footer>${t('Sunny · [County], Indiana')}</footer></blockquote>${ph('Sunny, permission required', 'wide')}</div></section>
-<section class="block"><div class="wrap two"><div>${phMap('Indiana, Lebanon, Boone County marker')}</div><div><h2>Based in Lebanon. Serving farms throughout Indiana.</h2><p>Bellwether Agriculture works with farmers across the state, from Boone County out.</p><p>Follow along on Facebook and Instagram</p></div></div></section>
+<section class="block"><div class="wrap two"><div>${phMap('Indiana, Lebanon, Boone County marker')}</div><div><h2>Based in Lebanon. Serving farms throughout Indiana.</h2><p>Bellwether Agriculture works with farmers across the state, from Boone County out.</p></div></div></section>
 ${cta(link, 'Is your fertility program built for your soil types and how you farm?', "Bring your last soil test. Let's talk for 20 minutes.", 'Book a 20-minute call')}` });
 
 pages.push({ slug: 'meet-dave', desc: 'Dave Myers is an independent Ag Spectrum / Maximum Farming System dealer based in Lebanon, Indiana. He works alongside the farmers who operate the ground.', title: 'Meet Dave', cta: 'Talk with Dave', bar: 'Start with what you see', body: (link) => `

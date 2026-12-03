@@ -13,3 +13,8 @@
     note.focus();
   });
 })();
+
+// Social icons without a confirmed page yet do nothing (preview only).
+document.querySelectorAll('a[data-pending]').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.preventDefault(); });
+});
